@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Message For You · WRC Pokhara</title>
+  <meta name="description" content="A heartfelt proposal written under the Pokhara sky." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50%25' x='50%25' dominant-baseline='central' text-anchor='middle' font-size='50'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Starlit Sky / Celebration Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Pokhara Machhapuchhre & Phewa Lake Layered Silhouette -->
+  <div class="pokhara-backdrop" aria-hidden="true">
+    <div class="aurora-glow"></div>
+    <svg
+      class="mountain-svg"
+      viewBox="0 0 1440 340"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="farRangeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2a3558" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#11172a" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="fishtailSnow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f7e6ea" stop-opacity="0.55" />
+          <stop offset="55%" stop-color="#7c8bb8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#19213a" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="nearHillGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#141b30" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#090d19" stop-opacity="1" />
+        </linearGradient>
+        <linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#141c34" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#070a14" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+
+      <!-- Far Annapurna & Machhapuchhre (Fishtail) Range -->
+      <path
+        d="M0,250 L110,195 L220,220 L350,152 L465,198 L585,112 L645,142 L685,72 L712,92 L742,58 L810,145 L910,118 L1035,175 L1160,132 L1285,185 L1375,158 L1440,192 L1440,265 L0,265 Z"
+        fill="url(#farRangeGrad)"
+      />
+      <!-- Soft moonlight/dawn highlight on Machhapuchhre twin peak -->
+      <path
+        d="M685,72 L712,92 L742,58 L772,115 L728,136 L706,112 L662,138 Z"
+        fill="url(#fishtailSnow)"
+      />
+      <!-- Near Pokhara Green Hills Silhouette -->
+      <path
+        d="M0,255 Q190,210 380,248 T770,238 T1140,246 T1440,228 L1440,275 L0,275 Z"
+        fill="url(#nearHillGrad)"
+      />
+      <!-- Phewa Lake Surface -->
+      <rect x="0" y="268" width="1440" height="72" fill="url(#lakeGrad)" />
+      <!-- Subtle Mountain Reflection Shimmer on Lake -->
+      <path
+        d="M685,274 L742,274 L718,325 L698,308 Z"
+        fill="#f4a29e"
+        opacity="0.08"
+      />
+      <line x1="590" y1="286" x2="840" y2="286" stroke="#f4c5c0" stroke-opacity="0.12" stroke-width="1" />
+      <line x1="635" y1="298" x2="795" y2="298" stroke="#f4c5c0" stroke-opacity="0.09" stroke-width="1" />
+      <line x1="665" y1="312" x2="765" y2="312" stroke="#f4c5c0" stroke-opacity="0.07" stroke-width="1" />
+    </svg>
+  </div>
+
+  <!-- Top Navigation / Controls -->
+  <header class="top-bar">
+    <div class="campus-pill">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span id="top-campus-label">WRC, Pokhara · Computer Engineering</span>
+    </div>
+
+    <div class="top-controls">
+      <nav class="step-dots" aria-label="Story chapters">
+        <button class="step-dot active" data-step="0" title="Start" aria-label="Chapter 1: Start"></button>
+        <button class="step-dot" data-step="1" title="Campus Memories" aria-label="Chapter 2: Campus Memories"></button>
+        <button class="step-dot" data-step="2" title="Why You" aria-label="Chapter 3: Why You"></button>
+        <button class="step-dot" data-step="3" title="The Question" aria-label="Chapter 4: The Question"></button>
+      </nav>
+
+      <button
+        id="sound-toggle"
+        class="icon-btn"
+        type="button"
+        aria-pressed="false"
+        title="Toggle gentle ambient melody"
+      >
+        <span class="sound-icon" id="sound-icon">♪</span>
+        <span class="btn-label-sm" id="sound-label">Music Off</span>
+      </button>
+
+      <button
+        id="open-customizer"
+        class="icon-btn subtle-btn"
+        type="button"
+        title="Personalize names & text"
+        aria-label="Personalize proposal"
+      >
+        <span>✎</span>
+        <span class="btn-label-sm">Personalize</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Story Container -->
+  <main class="stage-wrapper">
+    <!-- STAGE 0: Opening Boot / Terminal Gate -->
+    <section id="stage-0" class="stage active" aria-labelledby="intro-title">
+      <div class="glass-card terminal-card">
+        <div class="terminal-header">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">wrc-pokhara:~/heart-project — bash</span>
+          <span class="badge-mono" id="intro-batch-badge">Same Class</span>
+        </div>
+
+        <div class="terminal-body">
+          <div id="boot-log" class="boot-log" aria-live="polite"></div>
+
+          <div id="intro-reveal" class="intro-reveal hidden">
+            <p class="eyebrow">To <span class="highlight-name" data-bind="herName">My Favorite Classmate</span></p>
+            <h1 id="intro-title" class="hero-title" data-bind="introTitle">
+              A Quiet Compile From Across The Classroom
+            </h1>
+            <p class="hero-subtitle" data-bind="introSubtitle">
+              I’ve rewritten this a hundred times in my head between lectures. Today, I finally decided to hit run.
+            </p>
+
+            <div class="action-row">
+              <button id="start-journey-btn" class="primary-btn" type="button">
+                <span>Open Message</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <button id="replay-boot-btn" class="ghost-btn" type="button">
+                Replay Compile
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 1: Campus Memories (WRC Pokhara) -->
+    <section id="stage-1" class="stage" aria-labelledby="memories-heading">
+      <div class="glass-card story-card">
+        <div class="section-header">
+          <span class="chapter-tag">CHAPTER 01 · <span data-bind="campusName">WRC, Pokhara</span></span>
+          <h2 id="memories-heading" class="section-title" data-bind="memoriesHeading">
+            Things I Notice Every Day At WRC
+          </h2>
+          <p class="section-lead" data-bind="memoriesIntro">
+            Being in the same Computer Engineering class meant sharing assignments, deadlines, and Pokhara skies—but somewhere along the way, you became my favorite reason to show up.
+          </p>
+        </div>
+
+        <div id="memories-grid" class="memories-grid">
+          <!-- Populated dynamically from config -->
+        </div>
+
+        <div class="stage-footer">
+          <div class="progress-hint" id="memories-progress">
+            Click any card to read · <span id="memories-read-count">0</span>/4 opened
+          </div>
+          <div class="nav-buttons">
+            <button class="ghost-btn" type="button" data-goto="0">← Back</button>
+            <button class="primary-btn" type="button" data-goto="2">
+              <span>Next: Why You</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: git log --heart (Why You) -->
+    <section id="stage-2" class="stage" aria-labelledby="reasons-heading">
+      <div class="glass-card story-card">
+        <div class="section-header">
+          <span class="chapter-tag">CHAPTER 02 · <span data-bind="department">Computer Engineering</span></span>
+          <h2 id="reasons-heading" class="section-title mono-heading" data-bind="reasonsHeading">
+            git log --oneline --from-my-heart
+          </h2>
+          <p class="section-lead">
+            Every engineer keeps track of changes that matter. Here are the commits that quietly rewrote my whole codebase.
+          </p>
+        </div>
+
+        <div class="code-heart-layout">
+          <div id="commit-list" class="commit-list" role="list">
+            <!-- Populated dynamically -->
+          </div>
+
+          <aside class="code-snippet-panel" aria-label="Heart algorithm">
+            <div class="panel-top">
+              <span class="panel-dot"></span>
+              <span>soul.cpp</span>
+            </div>
+            <pre class="code-block"><code><span class="kw">while</span> (at_WRC || beyond_graduation) {
+  <span class="kw">if</span> (someone_makes_me_smile(you)) {
+    heart.choose(<span class="str">"<span data-bind="herName">you</span>"</span>);
+    stress.<span class="fn">clear</span>();
+  }
+}
+<span class="cmt">// Return value: 100% yours</span></code></pre>
+
+            <div class="selected-commit-box" id="selected-commit-box">
+              <span class="selected-hash" id="selected-commit-hash">commit #a1b04c1</span>
+              <h3 id="selected-commit-title">Click any commit on the left</h3>
+              <p id="selected-commit-detail">
+                Each line holds a little truth I noticed while sitting in the same classroom with you.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="stage-footer">
+          <div class="progress-hint">Status: Ready to merge with main ♥</div>
+          <div class="nav-buttons">
+            <button class="ghost-btn" type="button" data-goto="1">← Back</button>
+            <button class="primary-btn" type="button" data-goto="3">
+              <span>Read My Letter</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: The Letter & Proposal -->
+    <section id="stage-3" class="stage" aria-labelledby="proposal-question">
+      <div class="glass-card proposal-card">
+        <div class="letter-seal" aria-hidden="true">♥</div>
+
+        <p class="letter-salutation">
+          <span data-bind="letterSalutation">Dear</span>
+          <span class="highlight-name" data-bind="herName">My Favorite Classmate</span>,
+        </p>
+
+        <div id="letter-body" class="letter-body">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="letter-signoff">
+          <span>Always rooting for you,</span>
+          <strong data-bind="hisName">Yours Truly</strong>
+        </div>
+
+        <hr class="soft-divider" />
+
+        <div class="question-block">
+          <h2 id="proposal-question" class="proposal-question" data-bind="proposalQuestion">
+            Will you be mine?
+          </h2>
+          <p class="proposal-subtext" data-bind="proposalSubtext">
+            No pressure, just pure honesty from the guy sitting a few benches away who has fallen completely in love with you.
+          </p>
+
+          <p id="playful-nudge" class="playful-nudge" aria-live="polite"></p>
+
+          <div class="proposal-actions">
+            <button id="yes-btn" class="yes-btn" type="button" data-bind="yesButtonText">
+              Yes, I'd love to ♥
+            </button>
+            <button id="maybe-btn" class="maybe-btn" type="button" data-bind="maybeButtonText">
+              Let me think...
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: SHE SAID YES Celebration -->
+    <section id="stage-yes" class="stage" aria-labelledby="yes-title">
+      <div class="glass-card celebration-card">
+        <div class="celebration-badge">BRANCH MERGED SUCCESSFULLY ♥</div>
+        <h2 id="yes-title" class="hero-title" data-bind="yesTitle">
+          You Just Made My Whole World Bright
+        </h2>
+        <p class="hero-subtitle" data-bind="yesMessage">
+          Best merge conflict resolution in history. Thank you for saying yes—I promise to cherish you, support your dreams, and make every semester ahead unforgettable.
+        </p>
+
+        <!-- Keepsake Ticket -->
+        <div class="keepsake-ticket" id="keepsake-ticket">
+          <div class="ticket-row">
+            <span class="ticket-label">TO</span>
+            <span class="ticket-val" data-bind="herName">My Favorite Classmate</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">FROM</span>
+            <span class="ticket-val" data-bind="hisName">Yours Truly</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">CAMPUS</span>
+            <span class="ticket-val"><span data-bind="campusName">WRC, Pokhara</span> · <span data-bind="department">Computer Engineering</span></span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">STATUS</span>
+            <span class="ticket-val status-yes">She Said Yes ♥</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">MOMENT</span>
+            <span class="ticket-val" id="yes-timestamp">—</span>
+          </div>
+        </div>
+
+        <div class="action-row centered-actions">
+          <button id="download-keepsake-btn" class="primary-btn" type="button">
+            <span>Save Keepsake Card (PNG)</span>
+          </button>
+          <button id="burst-celebration-btn" class="ghost-btn" type="button">
+            Launch More Lanterns ✨
+          </button>
+          <button class="ghost-btn" type="button" data-goto="3">
+            Re-read Letter
+          </button>
+        </div>
+
+        <p class="footer-note" data-bind="yesFooterNote">
+          Compiled with love in Pokhara · WRC Computer Engineering
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 5: Gentle "Take Your Time" Note -->
+    <section id="stage-maybe" class="stage" aria-labelledby="maybe-title">
+      <div class="glass-card gentle-card">
+        <div class="gentle-icon" aria-hidden="true">☁</div>
+        <h2 id="maybe-title" class="section-title" data-bind="maybeTitle">
+          Take All The Time You Need
+        </h2>
+        <p class="hero-subtitle" data-bind="maybeMessage">
+          Nothing changes how much I respect and care about you. Thank you for reading this far—even just being honest with you means everything to me.
+        </p>
+        <div class="action-row centered-actions">
+          <button class="primary-btn" type="button" data-goto="3">
+            ← Back To The Letter
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Personalizer Modal (for the sender to customize names & generate shareable link) -->
+  <div id="customizer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Personalize Your Proposal</h3>
+          <p class="modal-sub">Fill in your names & details, then copy a ready-to-send link or download config.js.</p>
+        </div>
+        <button id="close-customizer" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="customizer-form" class="customizer-form">
+        <div class="form-grid">
+          <label>
+            <span>Her Name</span>
+            <input type="text" id="inp-herName" placeholder="e.g., Aarushi" required />
+          </label>
+          <label>
+            <span>Your Name</span>
+            <input type="text" id="inp-hisName" placeholder="e.g., Sujan" required />
+          </label>
+          <label>
+            <span>Campus / City</span>
+            <input type="text" id="inp-campusName" placeholder="WRC, Pokhara" />
+          </label>
+          <label>
+            <span>Batch / Tagline</span>
+            <input type="text" id="inp-batchLabel" placeholder="BCT 079 · Same Class" />
+          </label>
+        </div>
+
+        <label>
+          <span>Proposal Question</span>
+          <input type="text" id="inp-proposalQuestion" placeholder="Will you be mine?" />
+        </label>
+
+        <label>
+          <span>Personal Note / Main Letter Paragraph (Optional Override)</span>
+          <textarea id="inp-customLetter" rows="3" placeholder="Leave blank to use the default heartfelt letter, or write your own custom message here..."></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn">Apply Preview</button>
+          <button type="button" id="copy-share-link" class="ghost-btn">Copy Shareable Link</button>
+          <button type="button" id="download-config" class="ghost-btn">Download config.js</button>
+        </div>
+        <p id="modal-feedback" class="modal-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
